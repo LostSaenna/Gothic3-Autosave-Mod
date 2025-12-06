@@ -1,0 +1,74 @@
+LICENSE / LIZENZ
+
+Copyright (c) 2025 LostSaenna
+
+=======================================================================
+DEUTSCH / GERMAN
+=======================================================================
+
+Hiermit wird unentgeltlich jeder Person, die eine Kopie der Software und der
+zugehörigen Dokumentationsdateien (die "Software") erhält, die Erlaubnis
+erteilt, die Software uneingeschränkt zu nutzen, einschließlich und ohne
+Einschränkung des Rechts, die Software zu kopieren, zu verändern,
+zusammenzuführen, zu veröffentlichen, zu verbreiten und/oder unterzulizensieren,
+sofern die folgenden Bedingungen erfüllt sind:
+
+1. NICHT-KOMMERZIELLE NUTZUNG:
+   Die Software darf NICHT verkauft werden.
+   
+   Erlaubt sind:
+   - Die Einbindung in kostenlose Mod-Sammlungen oder Mod-Packs.
+   - Die Verbreitung auf Plattformen oder durch Projekte, die freiwillige 
+     Spenden akzeptieren (z.B. "Donation Points", Patreon, Ko-Fi), solange 
+     der Download der Software selbst nicht hinter einer Bezahlschranke (Paywall) liegt.
+
+   Verboten ist:
+   - Der direkte Verkauf der Software.
+   - Der Verkauf von abgeleiteten Werken oder Mod-Packs, die diese Software enthalten.
+
+2. URHEBERRECHTSVERMERK:
+   Der obige Urheberrechtsvermerk und dieser Erlaubnisvermerk sind in allen
+   Kopien oder wesentlichen Teilen der Software beizufügen.
+
+DIE SOFTWARE WIRD OHNE JEDE AUSDRÜCKLICHE ODER IMPLIZITE GARANTIE BEREITGESTELLT,
+EINSCHLIEßLICH DER GARANTIE ZUR BENUTZUNG FÜR DEN VORGESEHENEN ZWECK UND
+NICHTVERLETZUNG VON RECHTEN DRITTER. IN KEINEM FALL SIND DIE AUTOREN ODER
+URHEBERRECHTSINHABER FÜR JEGLICHEN SCHADEN ODER SONSTIGE HAFTUNG HAFTBAR,
+OB IN EINEM VERTRAGS- ODER DELIKTSFALL ODER ANDERWEITIG, DIE AUS ODER IN
+VERBINDUNG MIT DER SOFTWARE ODER DER NUTZUNG ODER ANDEREN GESCHÄFTEN MIT DER
+SOFTWARE ENTSTEHEN.
+
+=======================================================================
+ENGLISCH / ENGLISH
+=======================================================================
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, and/or sublicense
+copies of the Software, subject to the following conditions:
+
+1. NON-COMMERCIAL USE ONLY:
+   The Software may NOT be sold.
+
+   Allowed:
+   - Inclusion in free mod collections or mod packs.
+   - Distribution on platforms or by projects that accept voluntary donations
+     (e.g., "Donation Points", Patreon, Ko-Fi), as long as the download of 
+     the Software itself is not behind a paywall.
+
+   Prohibited:
+   - Direct selling of the Software.
+   - Selling derivative works or mod packs containing this Software.
+
+2. COPYRIGHT NOTICE:
+   The above copyright notice and this permission notice shall be included in all
+   copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

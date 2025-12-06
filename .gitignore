@@ -1,0 +1,13 @@
+# 1. Erstmal ALLES ignorieren (auch den Gothic 3 Ordner)
+*
+
+# 2. Ordner "src" und dessen kompletten Inhalt wieder erlauben
+!src/
+!src/**
+
+# 3. Einzelne Dateien im Hauptverzeichnis wieder erlauben
+!CleanBuild.bat
+!CMakeLists.txt
+!Readme.md
+!LICENSE.txt
+!.gitignore
