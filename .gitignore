@@ -8,6 +8,7 @@
 # 3. Einzelne Dateien im Hauptverzeichnis wieder erlauben
 !CleanBuild.bat
 !CMakeLists.txt
+!CHANGELOG.md
 !Readme.md
 !LICENSE.txt
 !.gitignore

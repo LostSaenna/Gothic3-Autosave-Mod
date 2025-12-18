@@ -165,14 +165,36 @@ namespace G3Autosave
     }
 
     // --- SAVE LOGIK ---
-    fs::path FindQuickSaveFile(const fs::path& saveDir) {
-        std::vector<std::string> extensions = { ".g3savcpx", ".g3savcp", ".g3sav" };
-        for (const auto& ext : extensions) {
-            fs::path p = saveDir / ("QuickSave" + ext);
-            if (fs::exists(p)) return p;
-        }
-        return fs::path();
-    }
+	fs::path FindQuickSaveFile(const fs::path& saveDir) {
+		std::vector<std::string> extensions = { ".g3savcpx", ".g3savcp", ".g3sav" };
+		fs::path newestFile;
+		fs::file_time_type newestTime;
+
+		for (const auto& ext : extensions) {
+			fs::path p = saveDir / ("QuickSave" + ext);
+			
+			if (fs::exists(p)) {
+				try {
+					fs::file_time_type currentTime = fs::last_write_time(p);
+					
+					// Wenn es die erste gefundene Datei ist ODER sie neuer ist als die bisherige
+					if (newestFile.empty() || currentTime > newestTime) {
+						newestTime = currentTime;
+						newestFile = p;
+					}
+				} catch (fs::filesystem_error& e) {
+					// Falls eine Datei gesperrt ist, ignorieren oder loggen
+					Log("[ERROR] Zeitstempel-Fehler: " + std::string(e.what()));
+				}
+			}
+		}
+
+		if (!newestFile.empty()) {
+			Log("[DEBUG] Neuestes QuickSave gefunden: " + newestFile.filename().string());
+		}
+
+		return newestFile;
+	}
 
     void CopyFileSafe(const fs::path& src, const fs::path& dest) {
         if (fs::exists(src)) {
@@ -283,29 +305,37 @@ namespace G3Autosave
             return CanSaveNow(debugLog) ? 1 : 0;
         }
 
-        if (uMsg == WM_G3_AUTOSAVE)
-        {
-            int slotIndex = (int)wParam;
-            Log("[MAIN] Starte Save (Slot " + std::to_string(slotIndex) + ")...");
+		if (uMsg == WM_G3_AUTOSAVE)
+		{
+			int slotIndex = (int)wParam;
+			Log("[MAIN] Starte Save (Slot " + std::to_string(slotIndex) + ")...");
 
-            // Backup
-            fs::path saveDir = GetDocDir();
-            if (!saveDir.empty() && fs::exists(saveDir)) {
-                std::vector<std::string> exts = { ".g3sav", ".g3savcp", ".g3savcpx" };
-                for (const auto& ext : exts) {
-                    fs::path f = saveDir / ("QuickSave" + ext);
-                    if (fs::exists(f)) {
-                        g_LastSaveTime = fs::last_write_time(f);
-                        CopyFileSafe(f, saveDir / ("QuickSave" + ext + ".bak"));
-                        fs::path dat = f; dat += "dat";
-                        CopyFileSafe(dat, saveDir / ("QuickSave" + ext + "dat.bak"));
-                    }
-                }
-                fs::path img = saveDir / "QuickSave.bmp";
-                CopyFileSafe(img, saveDir / "QuickSave.bmp.bak");
-            }
+			fs::path saveDir = GetDocDir();
+			if (!saveDir.empty() && fs::exists(saveDir)) {
+				// 1. Finde das aktuellste Quicksave VOR dem neuen Save
+				fs::path newestBefore = FindQuickSaveFile(saveDir);
+				
+				if (!newestBefore.empty()) {
+					g_LastSaveTime = fs::last_write_time(newestBefore);
+					std::string ext = newestBefore.extension().string();
 
-            SendF5();
+					// 2. Backup nur von diesem einen, aktiven Savegame-Set
+					Log("[BACKUP] Erstelle Sicherheitskopie von: " + newestBefore.string());
+					CopyFileSafe(newestBefore, saveDir / ("QuickSave" + ext + ".bak"));
+
+					fs::path dat = newestBefore; dat += "dat";
+					if (fs::exists(dat)) {
+						CopyFileSafe(dat, saveDir / ("QuickSave" + ext + "dat.bak"));
+					}
+					
+					fs::path img = saveDir / "QuickSave.bmp";
+					if (fs::exists(img)) {
+						CopyFileSafe(img, saveDir / "QuickSave.bmp.bak");
+					}
+				}
+			}
+
+			SendF5();
             std::thread worker([slotIndex]() { ProcessShadowSave(slotIndex); });
             worker.detach();
             return 0;
